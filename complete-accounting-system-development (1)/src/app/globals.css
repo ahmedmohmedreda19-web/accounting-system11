@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-bg: #f1f5f9;
+  --app-surface: #ffffff;
+  --app-surface-2: #f8fafc;
+  --app-border: #e2e8f0;
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+}
+
+.dark {
+  --app-bg: #0b1220;
+  --app-surface: #111c31;
+  --app-surface-2: #16233c;
+  --app-border: #24344f;
+  --app-text: #e6edf7;
+  --app-muted: #93a4bd;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  html[dir="rtl"] body {
+    text-align: right;
+  }
+  html[dir="ltr"] body {
+    text-align: left;
+  }
+}
+
+/* ============================================================
+   DARK MODE RETROFIT
+   Maps the light utility classes used across the app to a
+   coherent dark palette, so every screen supports dark mode.
+   ============================================================ */
+@media screen {
+  /* Surfaces */
+  .dark .bg-white { background-color: var(--app-surface) !important; }
+  .dark .bg-slate-50,
+  .dark .bg-slate-50\/50,
+  .dark .bg-slate-50\/60,
+  .dark .bg-slate-50\/80 { background-color: var(--app-surface-2) !important; }
+  .dark .bg-slate-100 { background-color: #1c2c49 !important; }
+  .dark .bg-slate-200 { background-color: #24344f !important; }
+  .dark .bg-slate-300\/60 { background-color: #0b1220 !important; }
+  .dark .bg-slate-900 { background-color: #0a1526 !important; }
+  .dark .bg-slate-950\/40,
+  .dark .bg-slate-950\/50 { background-color: #070f1c !important; }
+
+  /* Hover surfaces */
+  .dark .hover\:bg-slate-50:hover,
+  .dark .hover\:bg-slate-50\/80:hover { background-color: #17243d !important; }
+  .dark .hover\:bg-slate-100:hover { background-color: #1e2f4d !important; }
+  .dark .hover\:bg-slate-200:hover { background-color: #27395a !important; }
+
+  /* Text */
+  .dark .text-slate-900 { color: #eaf1fb !important; }
+  .dark .text-slate-800 { color: #dce6f5 !important; }
+  .dark .text-slate-700 { color: #cbd8ea !important; }
+  .dark .text-slate-600 { color: #b3c3da !important; }
+  .dark .text-slate-500 { color: #94a6c0 !important; }
+  .dark .text-slate-400 { color: #7f92ad !important; }
+  .dark .text-slate-300 { color: #9fb0c8 !important; }
+  .dark .hover\:text-slate-900:hover { color: #ffffff !important; }
+  .dark .hover\:text-slate-800:hover { color: #f1f6ff !important; }
+
+  /* Borders */
+  .dark .border-slate-100,
+  .dark .border-slate-200,
+  .dark .border-slate-200\/80,
+  .dark .border-slate-300 { border-color: var(--app-border) !important; }
+  .dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+  .dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--app-border) !important; }
+
+  /* Inputs */
+  .dark input,
+  .dark select,
+  .dark textarea {
+    background-color: #0e1a2e !important;
+    color: #e6edf7 !important;
+    border-color: var(--app-border) !important;
+  }
+  .dark input::placeholder,
+  .dark textarea::placeholder { color: #6f819c !important; }
+  .dark input:disabled,
+  .dark select:disabled { background-color: #0a1425 !important; color: #6f819c !important; }
+  .dark option { background-color: #0e1a2e; color: #e6edf7; }
+
+  /* Soft tinted panels */
+  .dark .bg-blue-50 { background-color: rgba(59,130,246,0.14) !important; }
+  .dark .bg-indigo-50 { background-color: rgba(99,102,241,0.15) !important; }
+  .dark .bg-emerald-50 { background-color: rgba(16,185,129,0.14) !important; }
+  .dark .bg-rose-50 { background-color: rgba(244,63,94,0.14) !important; }
+  .dark .bg-amber-50 { background-color: rgba(245,158,11,0.14) !important; }
+  .dark .bg-teal-50 { background-color: rgba(20,184,166,0.14) !important; }
+  .dark .bg-purple-50 { background-color: rgba(168,85,247,0.14) !important; }
+  .dark .bg-orange-50 { background-color: rgba(249,115,22,0.14) !important; }
+  .dark .bg-amber-50\/60 { background-color: rgba(245,158,11,0.12) !important; }
+
+  .dark .hover\:bg-blue-100:hover { background-color: rgba(59,130,246,0.24) !important; }
+  .dark .hover\:bg-indigo-100:hover { background-color: rgba(99,102,241,0.24) !important; }
+  .dark .hover\:bg-emerald-100:hover { background-color: rgba(16,185,129,0.24) !important; }
+  .dark .hover\:bg-rose-100:hover { background-color: rgba(244,63,94,0.24) !important; }
+  .dark .hover\:bg-amber-100:hover { background-color: rgba(245,158,11,0.24) !important; }
+  .dark .hover\:bg-teal-100:hover { background-color: rgba(20,184,166,0.24) !important; }
+
+  .dark .bg-blue-100 { background-color: rgba(59,130,246,0.22) !important; }
+  .dark .bg-indigo-100 { background-color: rgba(99,102,241,0.22) !important; }
+  .dark .bg-emerald-100 { background-color: rgba(16,185,129,0.22) !important; }
+  .dark .bg-rose-100 { background-color: rgba(244,63,94,0.22) !important; }
+  .dark .bg-amber-100 { background-color: rgba(245,158,11,0.22) !important; }
+
+  /* Tinted borders */
+  .dark .border-blue-100 { border-color: rgba(59,130,246,0.3) !important; }
+  .dark .border-indigo-100 { border-color: rgba(99,102,241,0.3) !important; }
+  .dark .border-emerald-100,
+  .dark .border-emerald-200 { border-color: rgba(16,185,129,0.3) !important; }
+  .dark .border-rose-200 { border-color: rgba(244,63,94,0.32) !important; }
+  .dark .border-amber-100,
+  .dark .border-amber-200 { border-color: rgba(245,158,11,0.3) !important; }
+  .dark .border-teal-100 { border-color: rgba(20,184,166,0.3) !important; }
+
+  /* Tinted text -> lighter for contrast */
+  .dark .text-blue-900 { color: #bfdbfe !important; }
+  .dark .text-blue-800 { color: #bfdbfe !important; }
+  .dark .text-blue-700 { color: #93c5fd !important; }
+  .dark .text-indigo-900,
+  .dark .text-indigo-800 { color: #c7d2fe !important; }
+  .dark .text-indigo-700 { color: #a5b4fc !important; }
+  .dark .text-emerald-900,
+  .dark .text-emerald-800 { color: #a7f3d0 !important; }
+  .dark .text-emerald-700,
+  .dark .text-emerald-600 { color: #6ee7b7 !important; }
+  .dark .text-rose-900,
+  .dark .text-rose-800 { color: #fecdd3 !important; }
+  .dark .text-rose-700,
+  .dark .text-rose-600 { color: #fda4af !important; }
+  .dark .text-amber-900,
+  .dark .text-amber-800 { color: #fde68a !important; }
+  .dark .text-amber-700 { color: #fcd34d !important; }
+  .dark .text-teal-700 { color: #5eead4 !important; }
+  .dark .text-orange-600 { color: #fdba74 !important; }
+  .dark .text-purple-800 { color: #e9d5ff !important; }
+
+  /* Overlays / shadows */
+  .dark .shadow-xs,
+  .dark .shadow-sm,
+  .dark .shadow-md,
+  .dark .shadow-lg,
+  .dark .shadow-xl,
+  .dark .shadow-2xl { box-shadow: 0 10px 30px -12px rgba(0,0,0,0.75) !important; }
+}
+
+/* ===================== PRINT ===================== */
+@page {
+  size: A4 portrait;
+  margin: 9mm 8mm 10mm;
+}
+
+@media print {
+  html,
+  body {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  /* UI chrome never belongs in a financial document. */
+  .no-print,
+  aside,
+  header,
+  nav,
+  button,
+  [role="dialog"] > .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  /*
+   * Browser-print documents (invoice modal / report page): hide everything
+   * else while retaining the selected document and all of its descendants.
+   */
+  body:has(.browser-print-document) * {
+    visibility: hidden !important;
+  }
+
+  body:has(.browser-print-document) .browser-print-document,
+  body:has(.browser-print-document) .browser-print-document * {
+    visibility: visible !important;
+  }
+
+  .browser-print-document {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-card,
+  .print-document {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* Full-width financial tables with safe page splitting. */
+  .print-document table,
+  .print-card table,
+  .browser-print-document table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+    break-inside: auto !important;
+  }
+
+  .print-document thead,
+  .print-card thead,
+  .browser-print-document thead {
+    display: table-header-group !important;
+  }
+
+  .print-document tfoot,
+  .print-card tfoot,
+  .browser-print-document tfoot {
+    display: table-footer-group !important;
+  }
+
+  .print-document tr,
+  .print-card tr,
+  .browser-print-document tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-document th,
+  .print-document td,
+  .print-card th,
+  .print-card td,
+  .browser-print-document th,
+  .browser-print-document td {
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  .print-avoid-break,
+  .print-summary,
+  .print-signatures {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Invoice modal becomes a normal full-width document on paper. */
+  .print-modal-root,
+  .print-modal-root > div,
+  .no-print-background {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .invoice-document {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: calc(297mm - 19mm) !important;
+    font-size: 10pt !important;
+  }
+
+  .invoice-document > div:first-child,
+  .invoice-document > div:nth-child(2) {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .invoice-table {
+    margin-bottom: 5mm !important;
+  }
+
+  .invoice-table th {
+    padding: 2.2mm 1.8mm !important;
+    background: #0f172a !important;
+    color: #ffffff !important;
+    white-space: nowrap !important;
+    font-size: 9pt !important;
+  }
+
+  .invoice-table td {
+    padding: 2mm 1.8mm !important;
+    font-size: 9pt !important;
+  }
+
+  .invoice-document .print-summary {
+    width: 100% !important;
+    gap: 5mm !important;
+  }
+
+  .invoice-document .print-signatures {
+    margin-top: 9mm !important;
+    padding-top: 4mm !important;
+  }
+
+  /* Financial statements printed directly from the reports screen. */
+  .report-print-area {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: calc(297mm - 19mm) !important;
+    font-size: 9.5pt !important;
+  }
+
+  .report-print-area > div:first-child {
+    margin-bottom: 5mm !important;
+    padding-bottom: 3mm !important;
+    break-after: avoid !important;
+  }
+
+  .report-print-area table {
+    width: 100% !important;
+    font-size: 9pt !important;
+  }
+
+  .report-print-area th {
+    padding: 2mm 1.6mm !important;
+    white-space: nowrap !important;
+  }
+
+  .report-print-area td {
+    padding: 1.8mm 1.6mm !important;
+  }
+
+  .report-print-area .rounded-xl,
+  .report-print-area .rounded-2xl {
+    border-radius: 2mm !important;
+    box-shadow: none !important;
+  }
+
+  .report-print-area .grid > div,
+  .report-print-area .space-y-4 > div,
+  .report-print-area .space-y-3 > div {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Neutralize dark-mode overrides in physical output. */
+  .dark .browser-print-document,
+  .dark .browser-print-document *,
+  .dark .print-document,
+  .dark .print-document * {
+    color-scheme: light !important;
+  }
+}
+
+/* ===================== SCROLLBARS ===================== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+.dark ::-webkit-scrollbar-thumb { background: #2b3d5c; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #3b527a; }
